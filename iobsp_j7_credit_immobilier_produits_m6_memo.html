@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AERAS et les droits de l'emprunteur</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 7 <span>/</span> Crédit immobilier (2/3) — Module 6</div><h1>AERAS et les droits de l'emprunteur</h1><p class="sous">Fiche mémo détaillée — l'accès au crédit, puis la vie du prêt</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="J7_M6_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<div class="enc"><span class="t">DEUX SUJETS, UN POINT COMMUN</span><p>Ils touchent tous deux à ce qui se passe <b>quand la situation de l'emprunteur n'est pas standard</b> : peut-il obtenir son prêt malgré un risque aggravé de santé ? Et une fois engagé, à quoi a-t-il droit ? <b>TON :</b> le premier sujet concerne des personnes malades ou anciennement malades. Il se traite comme un sujet <b>professionnel</b> — précisément, sobrement. <i>Ces clients attendent de la compétence, pas de la compassion appuyée.</i></p></div>
+<h2><span class="num">1 ·</span>La convention AERAS — ce qu'elle est, et ce qu'elle n'est pas</h2>
+<p><b>AERAS</b> : « s'<b>A</b>ssurer et <b>E</b>mprunter avec un <b>R</b>isque <b>A</b>ggravé de <b>S</b>anté ». Un <b>accord interprofessionnel</b> signé entre l'<b>État</b>, les <b>fédérations bancaires</b>, les <b>assureurs</b> et les <b>associations de malades</b>.</p>
+<div class="enc al"><span class="t">LE POINT À TENIR DEVANT UN CLIENT LA CONVENTION AERAS N'OUVRE PAS UN DROIT À L'ASSURANCE.</span><p>Elle <b>repousse les limites</b> — examen approfondi, délais encadrés, surprimes plafonnées — mais elle <b>ne garantit pas</b> que le client sera assuré.</p><p><b>Dire :</b> « il existe un dispositif qui va organiser un examen approfondi de votre dossier ». <b>Ne JAMAIS dire :</b> « ne vous inquiétez pas, ça va passer ».</p></div>
+<h2><span class="num">2 ·</span>Les conditions d'accès et les deux seuils</h2>
+<table><thead><tr><th><b>Condition</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>① Le risque</b></td><td>Présenter un <b>RISQUE AGGRAVÉ DE SANTÉ</b> — pathologie ou antécédent entraînant un <b>refus</b> ou une <b>surprime</b> lors d'un examen standard</td></tr>
+<tr><td><b>② Le prêt</b></td><td>Prêt <b>immobilier</b> · prêt <b>professionnel</b> pour l'acquisition de locaux ou de matériel · <b>crédit à la consommation affecté</b>, sous conditions</td></tr>
+</tbody></table>
+<div class="situ"><p>La part assurée de l'<b>ENCOURS CUMULÉ</b> de prêts par emprunteur ne doit pas excéder <b>420 000 €</b> <i>(plafond antérieur : 320 000 €)</i>. Pour un prêt finançant une <b>résidence principale</b>, le <b>PRÊT RELAIS N'EST PAS COMPTÉ</b></p></div>
+<p><b>③ SEUIL — le montant</b></p>
+<p><b>③ SEUIL — l'âge</b> Le contrat d'assurance doit prendre fin <b>AVANT LE 71e ANNIVERSAIRE</b> de l'emprunteur</p>
+<h2><span class="num">3 ·</span>Les trois niveaux d'examen</h2>
+<p><b>① Standard ② Individualisé ③ Réassurance</b></p>
+<p class="src">Examen de la demande selon les <b>procédures</b> Si refus, surprime ou exclusion : examen par des Si le deuxième n'aboutit pas : examen par un <b>POOL habituelles</b> de l'assureur. <b>La plupart des dossiers équipes spécialisées</b> dans les risques aggravés. <i>Ni les</i> <b>DE RÉASSURANCE</b>, <b>dernier recours</b> du dispositif <b>s'arrêtent là, favorablement</b> <i>mêmes personnes, ni les mêmes outils</i></p>
+<div class="enc ex"><span class="t">LE POINT ENCOURAGEANT À DIRE AU CLIENT</span><p><b>Un dossier NE PEUT PAS être refusé sans avoir traversé les trois niveaux. Un refus au premier examen n'est donc PAS un refus définitif</b> : c'est le <b>début</b> de la procédure, pas sa fin.</p></div>
+<h2><span class="num">4 ·</span>Le droit à l'oubli et la grille de référence</h2>
+<table><thead><tr><th><b>Mécanisme</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>LE DROIT À L'OUBLI</b></td><td>Pour les pathologies <b>CANCÉREUSES</b> et l'<b>HÉPATITE C</b> : passé un délai courant depuis la <b>fin du protocole thérapeutique</b> et <b>en l'absence de rechute</b>, l'emprunteur <b>N'A PLUS RIEN À DÉCLARER</b></td></tr>
+<tr><td><b>Sa portée</b></td><td>L'assureur ne peut <b>PAS poser de question</b> sur ces antécédents, <b>PAS appliquer de surprime</b> à ce titre, <b>PAS exclure de garantie</b>. <i>Ce n'est pas une faveur : c'est une</i> <b><i>INTERDICTION FAITE À L'ASSUREUR</i></b></td></tr>
+</tbody></table>
+<div class="situ"><p><b>CINQ ANS.</b> Il était de <b>DIX ANS</b> : la <b>LOI LEMOINE du 28 février 2022</b> l'a ramené à cinq ans et a <b>ajouté l'hépatite C</b> aux pathologies concernées</p></div>
+<p><b>Le délai</b></p>
+<p><b>LA GRILLE DE RÉFÉRENCE</b> Pour les <b>autres</b> pathologies : liste de nombreuses maladies — cancéreuses et chroniques — avec pour chacune des <b>conditions d'accès facilitées</b> et des <b>délais adaptés</b>. Grille <b>publique et régulièrement actualisée</b> : <i>ne pas la mémoriser, savoir qu'elle existe et où la trouver</i> <b>L'ÉCRÊTEMENT</b></p>
+<div class="situ"><p><b>Plafonnement des surprimes</b> pour les emprunteurs dont les revenus sont <b>sous un certain seuil</b>. Objectif : éviter qu'une assurance trop coûteuse rende le projet impossible <i>(niveau du plafonnement non chiffré ici)</i></p></div>
+<div class="enc ci"><span class="t">LE PREMIER RÉFLEXE DEVANT UN ANTÉCÉDENT DE CANCER</span><p><b>« Depuis quand le protocole thérapeutique est-il terminé ? »</b> Si le délai est écoulé, <b>il n'y a tout simplement rien à déclarer</b> — et le dossier redevient un dossier ordinaire. C'est la question qui change tout, et elle se pose en premier.</p></div>
+<div class="enc"><span class="t">RAPPEL DE LA JOURNÉE 5 — ET FRONTIÈRE AVEC LA JOURNÉE 9</span><p>Sur ces dossiers, c'est souvent <b>l'assurance qui fait franchir le TAUX D'USURE</b> : le dossier est alors refusé <b>non pour insolvabilité, mais parce que le taux est devenu illégal</b>. L'écrêtement vise précisément à limiter cette situation. <b>Ce module traite l'ACCÈS AU CRÉDIT</b> — ce client peut-il obtenir son prêt ? <b>La TARIFICATION du risque, l'équivalence de garanties, le libre choix et la substitution de l'assurance relèvent de la JOURNÉE 9.</b></p></div>
+<h2><span class="num">5 ·</span>Le remboursement anticipé — un vrai droit</h2>
+<table><thead><tr><th><b>Point</b></th><th><b>Contenu</b></th></tr></thead><tbody>
+<tr><td><b>Le principe</b></td><td>L'emprunteur peut rembourser par anticipation, <b>totalement ou partiellement</b>. <b>La banque NE PEUT PAS s'y opposer</b> <i>(art. L. 313-47)</i></td></tr>
+<tr><td><b>La seule limite</b></td><td>Pour un remboursement <b>PARTIEL</b>, le contrat peut exiger qu'il porte sur <b>plus de 10 %</b> du montant initial du prêt. <b>Cette limite ne s'applique JAMAIS au remboursement du SOLDE</b> : le client peut toujours solder son prêt</td></tr>
+<tr><td><b>L'information</b></td><td>Le prêteur doit fournir <b>sans tarder</b> les informations chiffrées sur les conséquences du remboursement</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">LE DOUBLE PLAFONNEMENT DE L'INDEMNITÉ — ART. R. 313-25 C. CONSOM.</span><p>L'indemnité <b>ne peut excéder la valeur d'UN SEMESTRE D'INTÉRÊT</b> sur le capital remboursé au <b>taux moyen du prêt</b>, <b>SANS POUVOIR DÉPASSER 3 % du capital restant dû</b> avant le remboursement.</p><p><b>LE CONTRESENS LE PLUS FRÉQUENT :</b> ces deux plafonds ne s'appliquent <b>PAS AU CHOIX</b>. Ils jouent <b>ENSEMBLE</b>, et c'est <b>LE PLUS FAIBLE DES DEUX</b> qui s'impose.</p></div>
+<table><thead><tr><th><b>Exemple — prêt de 200 000 € à 3,25 % sur 20 ans, soldé après 7 ans</b></th><th><b>Montant</b></th></tr></thead><tbody>
+<tr><td><b>Capital restant dû</b></td><td>144 177,04 €</td></tr>
+<tr><td><b>Plafond ① — un semestre d'intérêt au taux moyen</b></td><td><b>2 342,88 €</b></td></tr>
+<tr><td><b>Plafond ② — 3 % du capital restant dû</b></td><td>4 325,31 €</td></tr>
+<tr><td><b>INDEMNITÉ MAXIMALE RETENUE</b></td><td><b>2 342,88 €</b></td></tr>
+<tr><td><i>Un client à qui l'on réclamerait 3 % sans autre calcul paierait</i> <b><i>près de 2 000 € de plus</i></b> <i>que ce compensateurs.</i></td><td><i>que la loi autorise. Sur un prêt à taux variable, l'indemnité peut être majorée d'intérêts</i></td></tr>
+</tbody></table>
+<h2><span class="num">6 ·</span>Les trois cas où l'indemnité n'est pas due</h2>
+<table><thead><tr><th><b>Cas d'exclusion — art. L. 313-48 C. consom.</b></th></tr></thead><tbody>
+<tr><td>① La <b>VENTE DU BIEN</b> faisant suite à un <b>changement du lieu d'activité professionnelle</b> de l'emprunteur ou de son conjoint</td></tr>
+<tr><td>② Le <b>DÉCÈS</b> de l'emprunteur ou de son conjoint</td></tr>
+<tr><td>③ La <b>CESSATION FORCÉE</b> de leur activité professionnelle — un licenciement, typiquement</td></tr>
+</tbody></table>
+<div class="enc ex"><span class="t">LEUR POINT COMMUN — ET IL AIDE À LES RETENIR</span><p><b>Ce sont des ÉVÉNEMENTS SUBIS.</b> Le législateur a considéré qu'on ne pouvait pas facturer une pénalité à quelqu'un qui rembourse parce que sa vie a basculé. <i>Sachez les rappeler à un client dans cette situation : il l'ignorera presque toujours.</i></p></div>
+<h2><span class="num">7 ·</span>Les droits qui dépendent du CONTRAT, non de la loi</h2>
+<div class="duo"><div><div class="h">CE QUI RELÈVE DE LA LOI</div>Le <b>REMBOURSEMENT ANTICIPÉ</b> Son <b>plafonnement</b> Ses <b>cas de gratuité</b> <i>Acquis dans tous les cas</i></div><div><div class="h">CE QUI RELÈVE DU CONTRAT</div>La <b>MODULATION</b> de l'échéance Le <b>REPORT</b> d'échéances Le <b>TRANSFERT</b> sur un nouveau bien <i>N'existent QUE si le contrat les prévoit</i></div></div>
+<div class="enc al"><span class="t">LE RÉFLEXE PROFESSIONNEL</span><p><b>Ces clauses se vérifient À LA SOUSCRIPTION, et non au moment où le besoin apparaît.</b> Un emprunteur qui découvre au bout de six ans qu'il ne peut pas moduler ses échéances <b>n'a pas été mal traité</b> : son contrat ne le prévoyait pas. <i>Un client qui envisage une évolution de revenus, un projet d'enfant ou une mobilité doit savoir</i> <b><i>avant de signer</i></b> <i>si son contrat lui laissera de la souplesse.</i></p></div>
+<div class="enc"><span class="t">DEUX RAPPELS DE LA JOURNÉE 5 QUI SE RECOUPENT ICI</span><p>Les <b>indemnités de remboursement anticipé N'ENTRENT PAS dans le TAEG</b> : elles ne conditionnent pas l'octroi. Un <b>remboursement anticipé est d'autant plus intéressant qu'il intervient TÔT</b> : il supprime des intérêts calculés sur un capital encore élevé.</p></div>
+<div class="enc ex"><span class="t">CE QUI TOMBE À L'EXAMEN</span><p>• <b>AERAS</b> : accord interprofessionnel · <b>n'ouvre PAS un droit</b> à l'assurance · <b>trois niveaux d'examen</b>.</p><p>• Seuils : <b>420 000 €</b> d'encours cumulé assuré · fin du contrat avant le <b>71e anniversaire</b> · le <b>prêt relais n'est pas compté</b> pour une résidence principale.</p><p>• <b>Un refus au premier niveau n'est pas définitif.</b></p><p>• <b>Droit à l'oubli</b> : cancers et <b>hépatite C</b> · <b>5 ans</b> depuis la fin du protocole · délai ramené de 10 à 5 ans par la <b>loi Lemoine du 28 février 2022</b>.</p><p>• <b>Grille de référence</b> pour les autres pathologies · <b>écrêtement</b> des surprimes sous condition de revenus.</p><p>• <b>Remboursement anticipé</b> : un DROIT · refus possible seulement pour un partiel ≤ 10 % du montant initial · jamais pour le solde.</p><p>• <b>Indemnité</b> : un semestre d'intérêt ET 3 % du capital restant dû → <b>LE PLUS FAIBLE des deux</b>.</p><p>• <b>Trois cas de gratuité</b> : mobilité professionnelle · décès · cessation forcée d'activité.</p><p>• <b>Modulation, report, transfert</b> : <b>contractuels</b>, pas légaux.</p></div>
+<p class="src"><b><i>Sources vérifiées au 19 août 2026.</i></b> <i>Convention AERAS (accord interprofessionnel, trois niveaux d'examen, grille de référence, écrêtement) et ses seuils, d'après la source institutionnelle et des sources concordantes · loi n° 2022-270 du 28 février 2022, dite loi Lemoine (droit à l'oubli ramené à cinq ans, extension à l'hépatite C) · code de la consommation : art. L. 313-47 (droit au remboursement anticipé et limite des 10 %), R. 313-25 (double plafonnement de l'indemnité, article créé par le décret n° 2016-884 du 29 juin 2016), L. 313-48 (cas d'exclusion de l'indemnité), L. 313-49 (interdiction d'autres coûts) · rappels de la journée 5 (TAEG, usure) · arrêté du 18 juillet 2022, annexe A, section B.4.</i> <b><i>L'exemple chiffré a été calculé et vérifié</i></b> <i>en interne.</i> <b><i>RÉSERVES :</i></b> <i>la convention AERAS a fait l'objet de</i> <b><i>plusieurs avenants successifs</i></b> <i>— vérifier la version en vigueur, notamment pour les seuils et les délais de la grille de référence ; le</i> <b><i>niveau de plafonnement de l'écrêtement n'est pas chiffré</i></b> <i> ; le périmètre exact des prêts couverts, notamment pour le crédit à la consommation affecté, est énoncé de façon générale.</i></p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
